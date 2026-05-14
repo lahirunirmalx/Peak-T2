@@ -132,7 +132,7 @@ int32_t HAL::Encoder_GetDiff()
     int16_t diff = -EncoderDiff / 2;
     if (diff != 0)
     {
-        // EncoderDiff是实际的脉冲数；把本次变量用掉了，需要重新置0
+        // EncoderDiff is the actual pulse count; consumed this round, reset to 0
         EncoderDiff = 0;
         // Encoder_RotateHandler(diff);
         HAL::Buzz_Tone(300, 5);

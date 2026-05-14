@@ -2,7 +2,7 @@
 
 #define MUSIC_DEF(name) static const TonePlayer::MusicNode_t Music_##name[] =
 
-/*开机音*/
+/*Startup tone*/
 MUSIC_DEF(Startup)
 {
     {M1, 80},
@@ -10,7 +10,7 @@ MUSIC_DEF(Startup)
     {M3, 80},
 };
 
-/*关机音*/
+/*Shutdown tone*/
 MUSIC_DEF(Shutdown)
 {
     {M3, 80},
@@ -18,7 +18,7 @@ MUSIC_DEF(Shutdown)
     {M1, 80},
 };
 
-/*错误提示音*/
+/*Error tone*/
 MUSIC_DEF(Error)
 {
     {100, 80},
@@ -26,7 +26,7 @@ MUSIC_DEF(Error)
     {100, 80},
 };
 
-/*连接成功音*/
+/*Connect success tone*/
 MUSIC_DEF(Connect)
 {
     {H1, 80},
@@ -34,7 +34,7 @@ MUSIC_DEF(Connect)
     {H3, 80},
 };
 
-/*断开连接音*/
+/*Disconnect tone*/
 MUSIC_DEF(Disconnect)
 {
     {H3, 80},
@@ -42,7 +42,7 @@ MUSIC_DEF(Disconnect)
     {H1, 80},
 };
 
-/*信号不稳定提示音*/
+/*Unstable-signal tone*/
 MUSIC_DEF(UnstableConnect)
 {
     {H1, 80},
@@ -50,21 +50,21 @@ MUSIC_DEF(UnstableConnect)
     {H1, 80},
 };
 
-/*充电启动提示音*/
+/*Charging-start tone*/
 MUSIC_DEF(BattChargeStart)
 {
     {L1, 80},
     {L3, 80},
 };
 
-/*充电关闭提示音*/
+/*Charging-end tone*/
 MUSIC_DEF(BattChargeEnd)
 {
     {L3, 80},
     {L1, 80},
 };
 
-/*设备插入提示音*/
+/*Device-insert tone*/
 MUSIC_DEF(DeviceInsert)
 {
     /*C4,A3,F3,F4*/
@@ -74,7 +74,7 @@ MUSIC_DEF(DeviceInsert)
     {M4, 160},
 };
 
-/*设备拔出提示音*/
+/*Device-removal tone*/
 MUSIC_DEF(DevicePullout)
 {
     /*A4,F4,E4*/
@@ -83,8 +83,8 @@ MUSIC_DEF(DevicePullout)
     {L3, 80},
 };
 
-/*无操作提示音*/
-MUSIC_DEF(NoOperationWarning) 
+/*Idle warning tone*/
+MUSIC_DEF(NoOperationWarning)
 {
     {4000, 40},
     {0, 80},
@@ -93,7 +93,7 @@ MUSIC_DEF(NoOperationWarning)
     {4000, 40},
 };
 
-/*列表数据类型定义*/
+/*Music-list data type*/
 typedef struct
 {
     const TonePlayer::MusicNode_t* mc;
@@ -103,7 +103,7 @@ typedef struct
 
 #define ADD_MUSIC(mc) {Music_##mc,(sizeof(Music_##mc) / sizeof(Music_##mc[0])), #mc}
 
-/*提示音列表*/
+/*Music list*/
 static const MusicList_t MusicList[] =
 {
     ADD_MUSIC(Startup),

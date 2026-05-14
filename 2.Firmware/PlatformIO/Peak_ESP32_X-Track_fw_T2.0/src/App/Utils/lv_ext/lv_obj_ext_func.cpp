@@ -33,10 +33,10 @@ int16_t lv_obj_get_opa_scale(lv_obj_t* obj)
 }
 
 /**
-  * @brief  在label后追加字符串
-  * @param  label:被追加的对象
-  * @param  text:追加的字符串
-  * @retval 无
+  * @brief  Append a string to a label
+  * @param  label: target label object
+  * @param  text: string to append
+  * @retval None
   */
 void lv_label_set_text_add(lv_obj_t * label, const char * text)
 {
@@ -47,17 +47,17 @@ void lv_label_set_text_add(lv_obj_t * label, const char * text)
 }
 
 /**
-  * @brief  为对象添加动画
-  * @param  obj:对象地址
-  * @param  a:动画控制器地址
-  * @param  exec_cb:控制对象属性的函数地址
-  * @param  start:动画的开始值
-  * @param  end:动画的结束值
-  * @param  time:动画的执行时间
-  * @param  delay:动画开始前的延时时间
-  * @param  ready_cb:动画结束事件回调
-  * @param  path_cb:动画曲线
-  * @retval 无
+  * @brief  Add an animation to an object
+  * @param  obj: object address
+  * @param  a: animation controller address
+  * @param  exec_cb: function used to drive the object's property
+  * @param  start: animation start value
+  * @param  end: animation end value
+  * @param  time: animation duration
+  * @param  delay: delay before the animation begins
+  * @param  ready_cb: animation-finished callback
+  * @param  path_cb: animation easing/path curve
+  * @retval None
   */
 void lv_obj_add_anim(
     lv_obj_t * obj, lv_anim_t * a,

@@ -4,20 +4,20 @@
   * @author  FASTSHIFT
   * @version V1.6.0
   * @date    2018-12-23
-  * @brief   非阻塞式按键事件驱动库，支持短摁、长摁、释放、状态改变事件的识别。
-  * @Upgrade 2019.6.18  添加按键双击事件、长按单次触发事件。
-  * @Upgrade 2019.8.26  添加GetClicked、GetPressed、GetLongPressed非事件模式支持。
-  * @Upgrade 2019.12.4  使用了新的事件回调设计，所有事件统一用EventAttach。
-                        添加Click、LongPressed、LongPressRepeat事件。
-  * @Upgrade 2020.6.12  合并ButtonEvent_Type至ButtonEvent类
-  * @Upgrade 2021.3.22  添加EVENT_SHORT_CLICKED和EVENT_PRESSING
-                        整理命名，优化不必要的标志位
-                        EventMonitor()形参使用bool类型，去除NoPressState统一状态
-  * @Upgrade 2021.5.12  添加EventType.inc,更优雅的 枚举+字符串 自动生成方式
-                        FuncCallBack_t -> FuncCallback_t
+  * @brief   Non-blocking button-event driver library. Supports short-press, long-press, release and state-change events.
+  * @Upgrade 2019.6.18  Added double-click and single-shot long-press events.
+  * @Upgrade 2019.8.26  Added GetClicked, GetPressed, GetLongPressed non-event-mode support.
+  * @Upgrade 2019.12.4  Redesigned the event callback so that all events use a single EventAttach.
+                        Added Click, LongPressed and LongPressRepeat events.
+  * @Upgrade 2020.6.12  Merged ButtonEvent_Type into the ButtonEvent class.
+  * @Upgrade 2021.3.22  Added EVENT_SHORT_CLICKED and EVENT_PRESSING.
+                        Cleaned up naming and removed unnecessary flag bits.
+                        EventMonitor() parameter now uses bool; removed the unified NoPressState.
+  * @Upgrade 2021.5.12  Added EventType.inc, a cleaner way to auto-generate the enum + string list.
+                        FuncCallBack_t -> FuncCallback_t.
   ******************************************************************************
   * @attention
-  * 需要提供一个精确到毫秒级的系统时钟，用户需要在ButtonEvent.cpp里定义GET_TIKC()
+  * A millisecond-resolution system clock must be provided; the user must define GET_TICK() in ButtonEvent.cpp.
   ******************************************************************************
   */
 

@@ -4,9 +4,9 @@
 static uint32_t backlightValue = 0;
 
 /**
-  * @brief  背光亮度渐变，受lv_anim控制
-  * @param  obj:无用
-  * @param  brightness:亮度值
+  * @brief  Backlight brightness fade, driven by lv_anim
+  * @param  obj: unused
+  * @param  brightness: brightness value
   * @retval None
   */
 static void Backlight_AnimCallback(void * obj, int32_t brightness)
@@ -15,26 +15,26 @@ static void Backlight_AnimCallback(void * obj, int32_t brightness)
 }
 
 /**
-  * @brief  背光初始化
-  * @param  无
-  * @retval 无
+  * @brief  Backlight initialization
+  * @param  None
+  * @retval None
   */
 void HAL::Backlight_Init()
 {
-    // /*PWM��ʼ����1000����20KHzƵ��*/
+    // /*PWM init, 1000 levels, 20KHz frequency*/
     // PWM_Init(CONFIG_SCREEN_BLK_PIN, 1000, 20000);
     // Backlight_SetValue(0);
 
-    /*PWM初始化，1024级，5KHz频率*/
+    /*PWM init, 1024 levels, 5KHz frequency*/
     ledcSetup(0, 5000, 10);
     ledcAttachPin(CONFIG_SCREEN_BLK_PIN, 0);
     ledcWrite(0, 0);
 }
 
 /**
-  * @brief  背光设置，渐变效果
-  * @param  target:目标亮度(0~1000 -> 0~100%)
-  * @retval 无
+  * @brief  Set backlight with fade effect
+  * @param  target: target brightness (0~1000 -> 0~100%)
+  * @retval None
   */
 void HAL::Backlight_SetGradual(uint32_t target, uint16_t time)
 {
@@ -49,9 +49,9 @@ void HAL::Backlight_SetGradual(uint32_t target, uint16_t time)
 }
 
 /**
-  * @brief  获取背光亮度
-  * @param  无
-  * @retval 当前亮度(0~1000 -> 0~100%)
+  * @brief  Get backlight brightness
+  * @param  None
+  * @retval current brightness (0~1000 -> 0~100%)
   */
 uint32_t HAL::Backlight_GetValue()
 {
@@ -64,9 +64,9 @@ uint32_t HAL::Backlight_GetValue()
 }
 
 /**
-  * @brief  设置背光亮度
-  * @param  val: 亮度(0~1000 -> 0~100%)
-  * @retval 无
+  * @brief  Set backlight brightness
+  * @param  val: brightness (0~1000 -> 0~100%)
+  * @retval None
   */
 void HAL::Backlight_SetValue(int32_t val)
 {
@@ -80,9 +80,9 @@ void HAL::Backlight_SetValue(int32_t val)
 }
 
 /**
-  * @brief  背光强制点亮
-  * @param  en: 背光使能
-  * @retval 无
+  * @brief  Force backlight on
+  * @param  en: backlight enable
+  * @retval None
   */
 void HAL::Backlight_ForceLit(bool en)
 {

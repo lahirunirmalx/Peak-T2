@@ -89,9 +89,9 @@ static void Power_ADC_Update()
 
 
 /**
-  * @brief  电源初始化
-  * @param  无
-  * @retval 无
+  * @brief  Power initialization
+  * @param  None
+  * @retval None
   */
 void HAL::Power_Init()
 {
@@ -116,7 +116,7 @@ void HAL::Power_Init()
 
     pinMode(CONFIG_BAT_CHG_DET_PIN, INPUT);
 
-    /*电源使能保持*/
+    /*Keep power enable asserted*/
     Serial.printf("Power: Waiting[%dms]...\r\n", CONFIG_POWER_WAIT_TIME);
     pinMode(CONFIG_POWER_EN_PIN, OUTPUT);
     digitalWrite(CONFIG_POWER_EN_PIN, LOW);
@@ -133,7 +133,7 @@ void HAL::Power_Init()
     digitalWrite(CONFIG_POWER_EN_PIN, HIGH);
     Serial.println("Power: ON");
 
-    /*电池检测*/
+    /*Battery detection*/
     Power_ADC_Init();
     Power_SetAutoLowPowerTimeout(60);
     Power_HandleTimeUpdate();
@@ -162,9 +162,9 @@ void HAL::Power_SetAutoLowPowerEnable(bool en)
 }
 
 /**
-  * @brief  执行关机
-  * @param  无
-  * @retval 无
+  * @brief  Perform shutdown
+  * @param  None
+  * @retval None
   */
 void HAL::Power_Shutdown()
 {
