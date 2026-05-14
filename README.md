@@ -1,33 +1,32 @@
-![](https://raw.githubusercontent.com/Forairaaaaa/Peak-T2/master/5.Pics/Peak-T2.28_s.png)
+![Peak-T2 device](5.Pics/Peak-T2.28_s.png)
 
 
-# 基于ESP32的2.0英寸触摸屏小终端
+# 2.0-inch Touchscreen Mini Terminal based on ESP32
 
-#### 视频介绍~：
+#### Video introduction:
 
 - https://www.bilibili.com/video/BV1934y1e74z?share_source=copy_web
 
-#### 设计参考：
+#### Design references:
 
 - https://github.com/peng-zhihui/Peak
 - https://github.com/FASTSHIFT/X-TRACK
 
-#### 硬件配置：
+#### Hardware configuration:
 
-| 主控     | ESP32-PICO-D4                                             |
-| -------- | --------------------------------------------------------- |
-| 屏幕     | ST7789 IPS 2.0英寸LCD  SPI接口   分辨率：240x320          |
-| 输入设备 | CST026 2.0英寸电容触摸屏  分辨率：240x320  、  旋转编码器 |
-| 输出设备 | 一颗用户LED、蜂鸣器                                       |
-| 储存     | TF卡槽  SPI接口                                           |
-| IMU      | MPU6050  I2C接口                                          |
-| GPS      | ATGM336H模块  UART接口                                    |
-| 电池     | Li-ion 3.7V 603450 1200mAh                                |
-| 电源管理 | ME6215C33M5G + MCP73831                                   |
-| USB接口  | Type-C座，CP2102自动下载电路                              |
+| MCU              | ESP32-PICO-D4                                                       |
+| ---------------- | ------------------------------------------------------------------- |
+| Display          | ST7789 IPS 2.0-inch LCD, SPI interface, resolution: 240x320         |
+| Input devices    | CST026 2.0-inch capacitive touchscreen, resolution: 240x320; rotary encoder |
+| Output devices   | One user LED, buzzer                                                |
+| Storage          | TF card slot, SPI interface                                         |
+| IMU              | MPU6050, I2C interface                                              |
+| GPS              | ATGM336H module, UART interface                                     |
+| Battery          | Li-ion 3.7V 603450 1200mAh                                          |
+| Power management | ME6215C33M5G + MCP73831                                             |
+| USB interface    | Type-C connector, CP2102 auto-download circuit                      |
 
-详细参考链接：[1.Hardware · Forairaaaaa/Peak-T2 - 码云 - 开源中国 (gitee.com)](https://gitee.com/forairaaaaa/peak-t2/tree/master/1.Hardware)
-
+Detailed reference: [1.Hardware](1.Hardware/)
 
 
 

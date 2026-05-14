@@ -1,28 +1,28 @@
 ### X-Trak_fw
 
-这是一开始尝试移植X-Track的工程，HAL库没有很完善，开机动画后会出现空指针问题。
+This is the initial attempt at porting X-Track. The HAL library is not yet complete and a null-pointer issue appears after the boot animation.
 
 ### Arduino_fw
 
-这里是比较完善的HAL库和lvgl移植，可以使用这个固件跑lvgl demo测试硬件，里面还有一个我参考X-Track界面写的一个码表，可以测试GPS功能。
+This contains a more complete HAL library and lvgl port. You can use this firmware to run the lvgl demo and test the hardware. It also includes a bike-computer screen I wrote with reference to the X-Track UI, which can be used to test the GPS feature.
 
-如果想使用稚晖君的Peak_fw，可以直接编译上传，理论上只需修改屏幕分辨率就行（不改也行），外设引脚是一样的。
+If you'd like to use Zhihui Peng's Peak_fw, you can compile and upload it directly. In theory you only need to change the screen resolution (it works even without that change), since the peripheral pinout is the same.
 
-##### 已实现功能：
+##### Implemented features:
 
-- 主程序中有个lvgl demo函数被注释，需要测试lvgl功能的可以自行选择编译
+- An lvgl demo function in the main program is commented out — uncomment it if you want to test the lvgl functionality.
 
-  ###### 码表程序中：
+  ###### Bike computer:
 
-- 当前速度、平均速度、最大速度、里程、运动时长的显示
+- Displays current speed, average speed, max speed, distance, and elapsed riding time.
 
-- 北京时间、电池电量（不是很准）、GPS卫星数的显示
+- Displays Beijing time, battery level (not very accurate), and number of GPS satellites.
 
-- 编码器的亮度调节，调节到极限时会触发提示音
+- Brightness control via the encoder; an alert tone plays when the brightness reaches its limits.
 
-##### 已知问题：
+##### Known issues:
 
-- 触摸屏驱动移植自M5Core2，没有修改完善，触摸时常会失灵，重启又好了
-- Arduino_fw下的HAL::SD库有问题，不过在lib里加上稚晖君Peak所使用的SD和SPI库可以正常使用
-- 码表里的地图和菜单按钮只是摆设，电池图标也还没有写刷新函数
-- 星期四要完成毕业论文初稿，而我只写了一章却还在写这玩意（
+- The touchscreen driver was ported from M5Core2 and has not been polished. The touch often becomes unresponsive, recovering after a reboot.
+- The HAL::SD library under Arduino_fw has issues, but adding the SD and SPI libraries used by Zhihui Peng's Peak into `lib` makes it work normally.
+- The map and menu buttons on the bike-computer screen are placeholders only, and the battery icon doesn't have a refresh function yet.
+- I'm supposed to finish the first draft of my thesis by Thursday, yet I've only written one chapter while still tinkering with this thing.

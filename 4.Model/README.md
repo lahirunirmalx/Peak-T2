@@ -1,1 +1,1 @@
-外壳背后的两个是码表的固定孔，如不需要可以删去
+The two holes on the back of the enclosure are mounting holes for the bike computer — you can remove them if you don't need them.
