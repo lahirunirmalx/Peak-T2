@@ -46,7 +46,7 @@ static bool SD_CheckDir(const char* path)
     // if (myFile)
     // {
     //     myFile.println("testing 1, 2, 3.");
-    //     // 关闭文件打开状态
+    //     // Close the open file
     //     myFile.close();
     // }
 

@@ -27,22 +27,22 @@
   * @author  _VIFEXTech
   * @version v2.1
   * @date    2020-7-23
-  * @brief   超轻量级分时合作式任务调度器，可以替代旧的millis()轮询方案，不依赖ArduinoAPI
-  * @Upgrade 2018.7.26  v1.0 初代
-  * @Upgrade 2018.10.9  v1.1 将任务状态标志位类型换成bool类型
-  * @Upgrade 2018.11.17 v1.2 将typedef转移至class内部
-  * @Upgrade 2018.11.18 v1.3 修复50天后数值溢出导致任务停止的bug
-  * @Upgrade 2018.12.17 v1.4 将 TaskCtrl 修改为 TaskStateCtrl，添加修改任务间隔时间的接口，添加 TaskFind 用于遍历列表寻找任务
-  * @Upgrade 2019.2.5   v1.5 添加析构函数，用于释放内存
-  * @Upgrade 2019.3.4   v1.6 将FuncPos改为ID，添加TaskFind(void_TaskFunction_t Function)
-  * @Upgrade 2019.3.21  v1.7 支持设定优先级，优先级排列为任务ID号，数字越小优先级越高
-  * @Upgrade 2019.4.24  v1.8 添加GetCPU_Useage()可获得CPU占用率
-  * @Upgrade 2019.5.8   v1.9 为TaskRegister添加防冲突判断
-  * @Upgrade 2019.9.3   v2.0 添加TimeCost任务时间开销计算
-  * @Upgrade 2020.7.23  v2.1 使用单链表管理任务，添加 GetTickElaps 处理uint32溢出问题，添加时间误差记录
+  * @brief   Ultra-lightweight cooperative time-sliced task scheduler. A drop-in replacement for the old millis() polling style, with no dependency on the Arduino API.
+  * @Upgrade 2018.7.26  v1.0 Initial version.
+  * @Upgrade 2018.10.9  v1.1 Changed the task-state flag type to bool.
+  * @Upgrade 2018.11.17 v1.2 Moved the typedefs inside the class.
+  * @Upgrade 2018.11.18 v1.3 Fixed a 50-day numeric-overflow bug that stalled tasks.
+  * @Upgrade 2018.12.17 v1.4 Renamed TaskCtrl to TaskStateCtrl, added an interface to change the task interval, and added TaskFind for traversing the list.
+  * @Upgrade 2019.2.5   v1.5 Added a destructor to free memory.
+  * @Upgrade 2019.3.4   v1.6 Replaced FuncPos with an ID, added TaskFind(void_TaskFunction_t Function).
+  * @Upgrade 2019.3.21  v1.7 Added priority support: priority is the task ID; lower numbers are higher priority.
+  * @Upgrade 2019.4.24  v1.8 Added GetCPU_Useage() to read CPU usage.
+  * @Upgrade 2019.5.8   v1.9 Added conflict checking in TaskRegister.
+  * @Upgrade 2019.9.3   v2.0 Added TimeCost task-execution-cost tracking.
+  * @Upgrade 2020.7.23  v2.1 Switched to a singly linked list for tasks, added GetTickElaps to handle uint32 overflow, and added timing-error recording.
   ******************************************************************************
   * @attention
-  * 需要提供一个精确到毫秒级的系统时钟，然后周期调用Running函数
+  * A millisecond-resolution system clock must be provided, and Running() must be called periodically.
   ******************************************************************************
   */
 
@@ -57,18 +57,18 @@
 class MillisTaskManager
 {
 public:
-    typedef void(*TaskFunction_t)(void);//任务回调函数
+    typedef void(*TaskFunction_t)(void);// task callback
     struct Task
     {
-        bool State;                //任务状态
-        TaskFunction_t Function;   //任务函数指针
-        uint32_t Time;             //任务时间
-        uint32_t TimePrev;         //任务上一次触发时间
-        uint32_t TimeCost;         //任务时间开销(us)
-        uint32_t TimeError;        //误差时间
-        struct Task* Next;         //下一个节点
+        bool State;                // task state
+        TaskFunction_t Function;   // task function pointer
+        uint32_t Time;             // task period
+        uint32_t TimePrev;         // last trigger timestamp
+        uint32_t TimeCost;         // task execution cost (us)
+        uint32_t TimeError;        // timing error
+        struct Task* Next;         // next node
     };
-    typedef struct Task Task_t;//任务类型定义
+    typedef struct Task Task_t;// task typedef
 
     MillisTaskManager(bool priorityEnable = false);
     ~MillisTaskManager();
@@ -87,9 +87,9 @@ public:
     void Running(uint32_t tick);
 
 private:
-    Task_t* Head;        //任务链表头
-    Task_t* Tail;        //任务链表尾
-    bool PriorityEnable; //优先级使能
+    Task_t* Head;        // task list head
+    Task_t* Tail;        // task list tail
+    bool PriorityEnable; // priority enabled flag
 };
 
 #endif

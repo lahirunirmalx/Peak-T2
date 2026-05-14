@@ -1,7 +1,7 @@
 #ifndef __TONE_MAP_H
 #define __TONE_MAP_H
 
-/*音符频率对应表*/
+/*Note-to-frequency table*/
 enum ToneMap
 {
     L1 = 262,

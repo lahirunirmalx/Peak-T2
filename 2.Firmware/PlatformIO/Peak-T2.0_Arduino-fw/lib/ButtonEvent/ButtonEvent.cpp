@@ -14,10 +14,10 @@
 #endif
 
 /**
-  * @brief  按键事件构造函数
-  * @param  LongPressTimeMs_Set: 按键长按触发超时设置
-  * @param  LongPressTimeRepeatMs_Set: 长按重复触发时间
-  * @retval 无
+  * @brief  Button-event constructor
+  * @param  LongPressTimeMs_Set: long-press trigger timeout
+  * @param  LongPressTimeRepeatMs_Set: long-press repeat interval
+  * @retval None
   */
 ButtonEvent::ButtonEvent(
     uint16_t longPressTime,
@@ -39,9 +39,9 @@ ButtonEvent::ButtonEvent(
 }
 
 /**
-  * @brief  获取与上次时间的时间差(带uint32溢出识别)
-  * @param  prevTick: 上的时间戳
-  * @retval 时间差
+  * @brief  Get elapsed time since the previous tick (uint32 overflow-safe)
+  * @param  prevTick: previous timestamp
+  * @retval elapsed time
   */
 uint32_t ButtonEvent::GetTickElaps(uint32_t prevTick)
 {
@@ -61,9 +61,9 @@ uint32_t ButtonEvent::GetTickElaps(uint32_t prevTick)
 }
 
 /**
-  * @brief  按键事件绑定
-  * @param  function: 回调函数指针
-  * @retval 无
+  * @brief  Bind a button-event callback
+  * @param  function: callback function pointer
+  * @retval None
   */
 void ButtonEvent::EventAttach(FuncCallback_t function)
 {
@@ -71,9 +71,9 @@ void ButtonEvent::EventAttach(FuncCallback_t function)
 }
 
 /**
-  * @brief  监控事件，建议扫描周期10ms
-  * @param  nowState: 当前按键状态
-  * @retval 无
+  * @brief  Monitor events; recommended scan period is 10ms
+  * @param  nowState: current button state
+  * @retval None
   */
 void ButtonEvent::EventMonitor(bool isPress)
 {
